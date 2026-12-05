@@ -6,16 +6,21 @@
   },
   "description": "Aplicativo desktop para sorteio de números (UNIVASF)",
   "private": true,
-  "version": "0.0.1",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build && electron-builder",
+    "build:app": "vite build",
+    "build:win": "vite build && electron-builder --win portable --publish never",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "test": "vitest run",
     "preview": "vite preview"
   },
   "dependencies": {
     "lucide-react": "^1.7.0",
+    "motion": "^15.0.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
@@ -35,7 +40,8 @@
     "typescript": "^5.2.2",
     "vite": "^5.1.6",
     "vite-plugin-electron": "^0.28.6",
-    "vite-plugin-electron-renderer": "^0.14.5"
+    "vite-plugin-electron-renderer": "^0.14.5",
+    "vitest": "^2.1.9"
   },
   "main": "dist-electron/main.js",
   "allowScripts": {

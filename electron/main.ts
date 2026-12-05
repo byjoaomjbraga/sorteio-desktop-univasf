@@ -35,14 +35,16 @@ function createWindow() {
     minHeight: 600,
     resizable: true,
     frame: false,
+    titleBarStyle: "hidden",
+    transparent: true,
     icon: iconPath,
-    backgroundColor: "#f8f9fb",
+    backgroundColor: "#00000000",
     maximizable: true,
     fullscreenable: true,
     webPreferences: {
       preload: path.join(__dirname, "preload.cjs"),
       contextIsolation: true,
-      sandbox: false,
+      sandbox: true,
       devTools: false,
     },
   });
@@ -83,6 +85,8 @@ ipcMain.on("window-maximize", () => {
     win?.maximize();
   }
 });
+
+ipcMain.handle("window-is-maximized", () => win?.isMaximized() ?? false);
 
 app.on("window-all-closed", () => {
   win = null;

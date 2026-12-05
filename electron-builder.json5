@@ -17,7 +17,7 @@
     "!**/*.map"
   ],
   "win": {
-    "icon": "dist/icone.ico",
+    "icon": "public/icone.ico",
     "target": [
       {
         "target": "portable",
@@ -27,12 +27,5 @@
       }
     ],
     "artifactName": "${productName}-Windows-${version}-portable.${ext}"
-  },
-  "linux": {
-    "icon": "dist/icone.png",
-    "target": [
-      "AppImage"
-    ],
-    "artifactName": "${productName}-Linux-${version}.${ext}"
   }
 }

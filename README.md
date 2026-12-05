@@ -1,38 +1,31 @@
-<img src=".github/banner.png" width="700">
 
 # Sorteio UNIVASF
 
 Aplicativo desktop para sorteio de números desenvolvido para a UNIVASF.
 
-![Versão](https://img.shields.io/badge/version-0.0.1-blue)
+![Versão](https://img.shields.io/badge/version-1.0.0-blue)
 ![Electron](https://img.shields.io/badge/Electron-30.0.1-47848F?style=flat-square&logo=electron)
 ![React](https://img.shields.io/badge/React-18.2-61DAFB?style=flat-square&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.2-3178C6?style=flat-square&logo=typescript)
 ![Vite](https://img.shields.io/badge/Vite-5.1-646CFF?style=flat-square&logo=vite)
 
+<img src=".github/banner-sorteio-univasf-telas.png" width="700">
+
 ## Descrição
 
 Desenvolvido para atender a uma demanda acadêmica da turma de História da UNIVASF, com o objetivo de organizar e automatizar o sorteio de participantes para debates em sala, garantindo imparcialidade e agilidade no processo.
-
-## Demo
-
-| Tela Inicial | Configuração |
-|:------------:|:------------:|
-| <img src=".github/prev-inicio.png" width="350"> | <img src=".github/prev-config.png" width="350"> |
-
-| Sorteio em Andamento | Resultado Final |
-|:--------------------:|:---------------:|
-| <img src=".github/prev-sort.png" width="350"> | <img src=".github/prev-final.png" width="350"> |
 
 ## Funcionalidades
 
 - **Sorteio de Números**: Configure a quantidade de números a sortear (mínimo 2, máximo 10.000)
 - **Configuração via Popup**: Interface intuitiva com modal para definir a quantidade
-- **Animação de Slot Machine**: Efeito visual de roleta durante o sorteio
+- **Animação Vertical de Dígitos**: Cada número alterna em colunas com entrada de baixo, saída para cima e efeito de desfoque
 - **Efeitos Sonoros**: Música de fundo durante o sorteio e som de seleção
 - **Apresentação Sequencial**: Números são apresentados um a um, com navegação por botão
-- **Grid Visual**: Painel lateral exibe todos os números sorteados, marcando os já apresentados
+- **Grid Visual**: Painel lateral exibe todos os números sorteados e destaca os já apresentados
 - **Tela Final**: Tela de conclusão ao apresentar todos os números
+- **Interface Personalizada**: Janela do Windows 11 com superfícies arredondadas, vidro translúcido e paleta cinza `#cfd2d8`
+- **Animações com Motion**: Transições fluidas em modais, controles, cartões e estados da interface
 - **Reinício**: Botão para limpar e iniciar um novo sorteio
 - **Funciona Offline**: Todos os recursos são locais, não requer conexão com a internet
 
@@ -45,6 +38,7 @@ Desenvolvido para atender a uma demanda acadêmica da turma de História da UNIV
 | TypeScript       | 5.2    | Linguagem tipada  |
 | Vite             | 5.1    | Bundler           |
 | Lucide React     | 1.7    | Ícones            |
+| Motion           | 15.0   | Animações         |
 | electron-builder | 24.13  | Empacotamento     |
 
 ## Estrutura do Projeto
@@ -85,10 +79,22 @@ sorteio/
 
 1. **Configurar Quantidade**: Clique no botão "Configurar quantidade de números" e defina quantos números deseja sortear
 2. **Sortear**: Clique no botão "Sortear" para iniciar o sorteio
-3. **Animação**: Os números passarão rapidamente na tela durante a animação
+3. **Animação**: Os dígitos passarão verticalmente em uma animação inspirada em Motion
 4. **Navegação**: Após o sorteio, clique no botão ">" para avançar entre os números sorteados
-5. **Grid**: No painel à direita, acompanhe todos os números sorteados (os já apresentados ficam riscados)
+5. **Grid**: No painel à direita, acompanhe todos os números sorteados
 6. **Reiniciar**: Clique em "Reiniciar" para limpar e fazer um novo sorteio
+
+## Windows Release
+
+O projeto contém o workflow `.github/workflows/release-windows.yml` para gerar o executável portátil do Windows.
+
+1. Confirme a versão em `package.json`.
+2. Abra **Actions** no GitHub.
+3. Selecione **Release Windows**.
+4. Execute **Run workflow** na branch `main`.
+
+O workflow cria automaticamente a tag `v<versão>`, valida o projeto, gera o executável `.exe` e publica uma GitHub Release.
+Uma tag no formato `v*` também pode ser usada diretamente para iniciar o mesmo processo.
 
 ## Licença
 

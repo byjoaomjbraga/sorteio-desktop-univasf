@@ -8,8 +8,8 @@ function copyPreloadPlugin() {
   return {
     name: 'copy-preload',
     writeBundle() {
-      const src = path.resolve(__dirname, 'electron/preload.cjs')
-      const destDir = path.resolve(__dirname, 'dist-electron')
+      const src = path.resolve(import.meta.dirname, 'electron/preload.cjs')
+      const destDir = path.resolve(import.meta.dirname, 'dist-electron')
       const dest = path.join(destDir, 'preload.cjs')
       if (fs.existsSync(src)) {
         fs.mkdirSync(destDir, { recursive: true })
@@ -17,8 +17,8 @@ function copyPreloadPlugin() {
       }
     },
     configureServer() {
-      const src = path.resolve(__dirname, 'electron/preload.cjs')
-      const destDir = path.resolve(__dirname, 'dist-electron')
+      const src = path.resolve(import.meta.dirname, 'electron/preload.cjs')
+      const destDir = path.resolve(import.meta.dirname, 'dist-electron')
       const dest = path.join(destDir, 'preload.cjs')
       if (fs.existsSync(src)) {
         fs.mkdirSync(destDir, { recursive: true })
@@ -41,7 +41,7 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
   build: {
