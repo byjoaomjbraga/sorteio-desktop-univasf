@@ -2,6 +2,8 @@ name: Release Windows
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "v*"
   workflow_dispatch:
@@ -39,14 +41,14 @@ jobs:
           fi
 
       - name: Create version tag
-        if: github.event_name == 'workflow_dispatch'
+        if: github.ref_type != 'tag'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
         shell: bash
         run: |
-          if git rev-parse "refs/tags/$RELEASE_TAG" >/dev/null 2>&1; then
-            exit 0
+          if git ls-remote --exit-code --tags origin "refs/tags/$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Tag $RELEASE_TAG already exists. Bump the package.json version before creating another release." >&2
+            exit 1
           fi
 
           git config user.name "github-actions[bot]"

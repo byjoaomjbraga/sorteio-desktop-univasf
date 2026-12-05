@@ -88,13 +88,9 @@ sorteio/
 
 O projeto contém o workflow `.github/workflows/release-windows.yml` para gerar o executável portátil do Windows.
 
-1. Confirme a versão em `package.json`.
-2. Abra **Actions** no GitHub.
-3. Selecione **Release Windows**.
-4. Execute **Run workflow** na branch `main`.
+Ao enviar alterações para a branch `main`, o workflow cria a tag `v<versão>` com base no `package.json`, valida o projeto, gera o executável `.exe` e publica uma GitHub Release. Atualize a versão do `package.json` antes de cada novo release; o workflow falha se a tag já existir.
 
-O workflow cria automaticamente a tag `v<versão>`, valida o projeto, gera o executável `.exe` e publica uma GitHub Release.
-Uma tag no formato `v*` também pode ser usada diretamente para iniciar o mesmo processo.
+Também é possível iniciar o workflow em **Actions → Release Windows → Run workflow** ou enviar diretamente uma tag no formato `v*`.
 
 ## Licença
 
