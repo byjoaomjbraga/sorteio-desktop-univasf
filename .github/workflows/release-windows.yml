@@ -43,18 +43,22 @@ jobs:
       - name: Create version tag
         if: github.ref_type != 'tag'
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
         shell: bash
         run: |
           if git ls-remote --exit-code --tags origin "refs/tags/$RELEASE_TAG" >/dev/null 2>&1; then
-            echo "Tag $RELEASE_TAG already exists. Bump the package.json version before creating another release." >&2
-            exit 1
+            if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+              echo "Release $RELEASE_TAG already exists. Bump the package.json version before creating another release." >&2
+              exit 1
+            fi
+            echo "Tag $RELEASE_TAG already exists without a release; continuing publication."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "$RELEASE_TAG" -m "Release $RELEASE_TAG"
+            git push origin "$RELEASE_TAG"
           fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -a "$RELEASE_TAG" -m "Release $RELEASE_TAG"
-          git push origin "$RELEASE_TAG"
 
       - name: Validate application
         run: |
@@ -71,9 +75,9 @@ jobs:
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
         shell: bash
         run: |
-          mapfile -t executables < <(find release -type f -iname "*.exe" -print)
+          mapfile -t executables < <(find release -type f -iname "*-portable.exe" -print)
           if [[ ${#executables[@]} -ne 1 ]]; then
-            echo "Expected exactly one Windows executable, found ${#executables[@]}"
+            echo "Expected exactly one Windows portable artifact, found ${#executables[@]}"
             exit 1
           fi
 
